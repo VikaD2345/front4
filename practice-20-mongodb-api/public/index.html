@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Notebook Store | MongoDB</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Практика 20</p>
+        <h1>Notebook Store</h1>
+      </div>
+      <span class="badge">MongoDB</span>
+    </header>
+
+    <main class="layout">
+      <section class="panel">
+        <h2>Анкета клиента</h2>
+        <form id="userForm" class="form">
+          <input id="firstName" placeholder="Имя" required />
+          <input id="lastName" placeholder="Фамилия" required />
+          <input id="age" type="number" min="0" placeholder="Возраст" required />
+          <button type="submit">Сохранить</button>
+        </form>
+        <p id="status" class="status"></p>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <h2>Клиенты</h2>
+          <button id="refreshBtn" type="button">Обновить</button>
+        </div>
+        <div id="users" class="grid"></div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

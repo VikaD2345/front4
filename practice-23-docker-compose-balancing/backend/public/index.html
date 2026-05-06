@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Notebook Store | Docker Compose</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Практика 23</p>
+        <h1>Notebook Store</h1>
+      </div>
+      <span class="badge">Docker Compose</span>
+    </header>
+
+    <main class="layout">
+      <section class="panel hero">
+        <div>
+          <h2>Каталог в контейнерах</h2>
+          <p>Каждый backend-контейнер отдает один и тот же сайт, а Nginx распределяет запросы между ними.</p>
+        </div>
+        <button id="probeBtn" type="button">Проверить контейнер</button>
+      </section>
+
+      <section class="panel">
+        <h2>Ответы backend-контейнеров</h2>
+        <div id="responses" class="timeline"></div>
+      </section>
+
+      <section class="catalog">
+        <article>
+          <strong>MSI Modern 15</strong>
+          <span>68 990 ₽</span>
+        </article>
+        <article>
+          <strong>Dell Inspiron 14</strong>
+          <span>84 990 ₽</span>
+        </article>
+        <article>
+          <strong>Huawei MateBook D16</strong>
+          <span>92 990 ₽</span>
+        </article>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

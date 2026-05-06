@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Notebook Store | PostgreSQL</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Практика 19</p>
+        <h1>Notebook Store</h1>
+      </div>
+      <span class="badge">PostgreSQL</span>
+    </header>
+
+    <main class="layout">
+      <section class="panel">
+        <h2>Клиенты магазина</h2>
+        <form id="userForm" class="form">
+          <input id="firstName" placeholder="Имя" required />
+          <input id="lastName" placeholder="Фамилия" required />
+          <input id="age" type="number" min="0" placeholder="Возраст" required />
+          <button type="submit">Сохранить клиента</button>
+        </form>
+        <p id="status" class="status"></p>
+      </section>
+
+      <section class="panel wide">
+        <div class="section-head">
+          <h2>База клиентов</h2>
+          <button id="refreshBtn" type="button">Обновить</button>
+        </div>
+        <div id="users" class="grid"></div>
+      </section>
+
+      <section class="catalog">
+        <article>
+          <strong>Lenovo IdeaPad Slim 5</strong>
+          <span>64 990 ₽</span>
+        </article>
+        <article>
+          <strong>ASUS Vivobook 16</strong>
+          <span>72 990 ₽</span>
+        </article>
+        <article>
+          <strong>HP Pavilion Plus</strong>
+          <span>89 990 ₽</span>
+        </article>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Notebook Store | Load Balancing</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Практика 22</p>
+        <h1>Notebook Store</h1>
+      </div>
+      <span class="badge">Nginx / HAProxy</span>
+    </header>
+
+    <main class="layout">
+      <section class="panel hero">
+        <div>
+          <h2>Балансировка каталога ноутбуков</h2>
+          <p>Интерфейс отправляет запросы к backend и показывает, какой сервер обработал обращение.</p>
+        </div>
+        <button id="probeBtn" type="button">Проверить backend</button>
+      </section>
+
+      <section class="panel">
+        <h2>Последние ответы</h2>
+        <div id="responses" class="timeline"></div>
+      </section>
+
+      <section class="catalog">
+        <article>
+          <strong>Lenovo Legion 5</strong>
+          <span>119 990 ₽</span>
+        </article>
+        <article>
+          <strong>MacBook Air 13</strong>
+          <span>129 990 ₽</span>
+        </article>
+        <article>
+          <strong>Acer Swift Go</strong>
+          <span>79 990 ₽</span>
+        </article>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,145 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: #1e252c;
+  background: #f3f6f8;
+  font-family: Arial, sans-serif;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 28px clamp(18px, 4vw, 56px);
+  color: #fff;
+  background: linear-gradient(120deg, #13324f, #7a3f24);
+}
+
+.eyebrow,
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+.eyebrow {
+  margin-bottom: 6px;
+  font-size: 13px;
+  text-transform: uppercase;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(280px, 360px) 1fr;
+  gap: 18px;
+  padding: 24px clamp(18px, 4vw, 56px);
+}
+
+.panel {
+  background: #fff;
+  border: 1px solid #e0e5e9;
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.form,
+.grid {
+  display: grid;
+  gap: 12px;
+}
+
+.compact {
+  grid-template-columns: repeat(4, minmax(120px, 1fr));
+  margin-bottom: 16px;
+}
+
+.grid {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+input,
+select,
+button {
+  width: 100%;
+  border: 1px solid #cfd8df;
+  border-radius: 6px;
+  padding: 12px;
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  color: #fff;
+  border-color: #13324f;
+  background: #13324f;
+}
+
+.split,
+.userline,
+.section-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-head {
+  justify-content: space-between;
+}
+
+.section-head button,
+.userline button {
+  width: auto;
+}
+
+.userline button {
+  border-color: rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.card {
+  border: 1px solid #e1e7ec;
+  border-radius: 8px;
+  padding: 14px;
+  background: #fbfcfd;
+}
+
+.card h3 {
+  margin: 0 0 8px;
+}
+
+.price {
+  color: #7a3f24;
+  font-weight: 700;
+}
+
+.meta,
+.status {
+  min-height: 22px;
+  color: #596672;
+}
+
+@media (max-width: 900px) {
+  .layout,
+  .compact {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .topbar,
+  .section-head,
+  .split,
+  .userline {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

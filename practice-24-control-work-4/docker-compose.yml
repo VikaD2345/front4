@@ -1,0 +1,20 @@
+services:
+  control-work-4:
+    build: .
+    container_name: practice24-control-work-4
+    ports:
+      - "3024:3024"
+    environment:
+      PORT: 3024
+      PRACTICE19_URL: http://host.docker.internal:3000/health
+      PRACTICE19_BASE_URL: http://host.docker.internal:3000
+      PRACTICE20_URL: http://host.docker.internal:3020/health
+      PRACTICE20_BASE_URL: http://host.docker.internal:3020
+      PRACTICE21_URL: http://host.docker.internal:3021/health
+      PRACTICE21_BASE_URL: http://host.docker.internal:3021
+      PRACTICE22_URL: http://host.docker.internal:3022/api/backend
+      PRACTICE22_BASE_URL: http://host.docker.internal:3022
+      PRACTICE23_URL: http://host.docker.internal:3023/api/backend
+      PRACTICE23_BASE_URL: http://host.docker.internal:3023
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

@@ -1,0 +1,11 @@
+{
+  "name": "practice-24-control-work-4",
+  "version": "1.0.0",
+  "description": "Practice 24: unified laptop store control work for practices 19-23.",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "check:structure": "node check-structure.js"
+  }
+}

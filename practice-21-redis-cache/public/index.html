@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Notebook Store | Redis Cache</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Практика 21</p>
+        <h1>Notebook Store</h1>
+      </div>
+      <div class="userline">
+        <span id="sessionLabel">Гость</span>
+        <button id="logoutBtn" type="button">Выйти</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel">
+        <h2>Аккаунт</h2>
+        <form id="authForm" class="form">
+          <input id="username" placeholder="Логин" required />
+          <input id="password" type="password" placeholder="Пароль" required />
+          <select id="role">
+            <option value="user">Покупатель</option>
+            <option value="seller">Продавец</option>
+            <option value="admin">Администратор</option>
+          </select>
+          <div class="split">
+            <button id="registerBtn" type="button">Регистрация</button>
+            <button type="submit">Войти</button>
+          </div>
+        </form>
+        <p id="status" class="status"></p>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <h2>Каталог ноутбуков</h2>
+          <button id="loadProductsBtn" type="button">Загрузить</button>
+        </div>
+        <form id="productForm" class="form compact">
+          <input id="productName" placeholder="Название ноутбука" />
+          <input id="productPrice" type="number" min="0" placeholder="Цена" />
+          <input id="productDescription" placeholder="Описание" />
+          <button type="submit">Добавить ноутбук</button>
+        </form>
+        <div id="productsMeta" class="meta"></div>
+        <div id="products" class="grid"></div>
+      </section>
+
+      <section class="panel wide">
+        <div class="section-head">
+          <h2>Пользователи</h2>
+          <button id="loadUsersBtn" type="button">Показать</button>
+        </div>
+        <div id="users" class="grid"></div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

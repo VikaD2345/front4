@@ -1,0 +1,16 @@
+{
+  "name": "practice-22-load-balancing",
+  "version": "1.0.0",
+  "description": "Practice 22: load balancing with Nginx and HAProxy.",
+  "main": "backend.js",
+  "scripts": {
+    "start": "node backend.js",
+    "start:3030": "set PORT=3030&& set SERVER_ID=backend-1&& node backend.js",
+    "start:3031": "set PORT=3031&& set SERVER_ID=backend-2&& node backend.js",
+    "start:3032": "set PORT=3032&& set SERVER_ID=backup&& node backend.js",
+    "start:balancer-demo": "set PORT=3022&& node balancer-demo.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

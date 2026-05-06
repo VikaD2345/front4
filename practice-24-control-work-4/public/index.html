@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NovaBook | Магазин ноутбуков</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">N</span>
+        <div>
+          <p class="eyebrow">Магазин ноутбуков</p>
+          <h1>NovaBook</h1>
+        </div>
+      </div>
+      <nav>
+        <a href="#catalog">Каталог</a>
+        <a href="#clients">Клиенты</a>
+        <a href="#infrastructure">Система</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Единая система продаж</p>
+          <h2>Магазин ноутбуков с единой системой управления</h2>
+          <p>
+            Каталог, клиенты, авторизация, кэширование, балансировка и контейнерный запуск
+            собраны в одном интерфейсе без перехода на отдельные страницы.
+          </p>
+        </div>
+        <aside class="summary">
+          <span id="onlineCount">Проверяем сервисы</span>
+          <strong id="cartTotal">0 RUB</strong>
+          <small>Сумма корзины</small>
+        </aside>
+      </section>
+
+      <section id="catalog" class="section">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Витрина магазина</p>
+            <h2>Ноутбуки в наличии</h2>
+          </div>
+          <button id="clearCartBtn" type="button">Очистить корзину</button>
+        </div>
+        <div id="catalogGrid" class="catalog-grid"></div>
+      </section>
+
+      <section id="cart" class="section">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Корзина заказа</p>
+            <h2>Выбранные ноутбуки</h2>
+          </div>
+          <span id="cartCount" class="soft-badge">0 товаров</span>
+        </div>
+        <div class="panel cart-panel">
+          <div id="cartItems" class="cart-items"></div>
+        </div>
+      </section>
+
+      <section id="checkout" class="section">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Оформление покупки</p>
+            <h2>Данные заказа</h2>
+          </div>
+          <span id="checkoutTotal" class="soft-badge">0 руб.</span>
+        </div>
+        <div class="workbench">
+          <form id="checkoutForm" class="panel form-panel">
+            <input id="orderName" placeholder="Имя покупателя" required />
+            <input id="orderPhone" placeholder="Телефон" required />
+            <input id="orderAddress" placeholder="Адрес доставки" required />
+            <select id="orderDelivery">
+              <option value="Курьер">Курьер</option>
+              <option value="Самовывоз">Самовывоз</option>
+            </select>
+            <select id="orderPayment">
+              <option value="Картой онлайн">Картой онлайн</option>
+              <option value="При получении">При получении</option>
+            </select>
+            <button type="submit">Оформить заказ</button>
+            <p id="checkoutStatus" class="form-status"></p>
+          </form>
+          <div id="orderResult" class="panel order-result">
+            <p class="eyebrow">Статус заказа</p>
+            <h3>Заказ еще не оформлен</h3>
+            <p>Добавьте ноутбуки в корзину и заполните данные покупателя.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="clients" class="section">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Клиенты магазина</p>
+            <h2>Добавление и просмотр клиентов</h2>
+          </div>
+          <div class="segmented">
+            <button id="pgModeBtn" class="active" type="button">Основная база</button>
+            <button id="mongoModeBtn" type="button">Гибкая база</button>
+          </div>
+        </div>
+        <div class="workbench">
+          <form id="clientForm" class="panel form-panel">
+            <input id="clientFirstName" placeholder="Имя" required />
+            <input id="clientLastName" placeholder="Фамилия" required />
+            <input id="clientAge" type="number" min="0" placeholder="Возраст" required />
+            <button type="submit">Добавить клиента</button>
+            <p id="clientStatus" class="form-status"></p>
+          </form>
+          <div class="panel">
+            <div class="section-head compact-head">
+              <h3 id="clientListTitle">Клиенты основной базы</h3>
+              <button id="refreshClientsBtn" type="button">Обновить</button>
+            </div>
+            <div id="clientsGrid" class="mini-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Личный кабинет</p>
+            <h2>Быстрый каталог магазина</h2>
+          </div>
+          <button id="loadRedisCatalogBtn" type="button">Загрузить каталог</button>
+        </div>
+        <div class="workbench">
+          <form id="authForm" class="panel form-panel">
+            <input id="authLogin" placeholder="Логин" required />
+            <input id="authPassword" type="password" placeholder="Пароль" required />
+            <select id="authRole">
+              <option value="user">Покупатель</option>
+              <option value="seller">Продавец</option>
+              <option value="admin">Администратор</option>
+            </select>
+            <div class="button-row">
+              <button id="registerBtn" type="button">Регистрация</button>
+              <button type="submit">Войти</button>
+            </div>
+            <p id="authStatus" class="form-status"></p>
+          </form>
+          <div class="panel">
+            <div class="section-head compact-head">
+              <h3>Кэшируемый каталог</h3>
+              <span id="cacheSource" class="soft-badge">источник не выбран</span>
+            </div>
+            <div id="redisProductsGrid" class="mini-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="infrastructure" class="section">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Состояние системы</p>
+            <h2>Все части магазина</h2>
+          </div>
+          <button id="refreshStatusBtn" type="button">Обновить статус</button>
+        </div>
+        <div id="statusGrid" class="status-grid"></div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Балансировка</p>
+            <h2>Проверка серверов каталога</h2>
+          </div>
+          <div class="button-row">
+            <button id="probeNginxBtn" type="button">Основной балансировщик</button>
+            <button id="probeComposeBtn" type="button">Контейнерная витрина</button>
+          </div>
+        </div>
+        <div id="balancerGrid" class="status-grid"></div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

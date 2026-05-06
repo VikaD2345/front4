@@ -1,0 +1,10 @@
+{
+  "name": "practice-23-docker-compose-balancing",
+  "version": "1.0.0",
+  "description": "Practice 23: Nginx load balancing with Docker Compose.",
+  "private": true,
+  "scripts": {
+    "start": "docker compose up --build",
+    "down": "docker compose down"
+  }
+}
