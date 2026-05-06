@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Runtime logs
+*.log
+server-*.out.log
+server-*.err.log
+
+# Environment files
+.env
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
